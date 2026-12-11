@@ -101,7 +101,7 @@ end
 do
 	playerMeta.ixGive = playerMeta.ixGive or playerMeta.Give
 
-	--- Undoes the ammo a weapon brought with it, matching the engine's no-ammo give: reserve ammo 
+	--- Undoes the ammo a weapon brought with it, matching the engine's no-ammo give: reserve ammo
 	--- returns to the snapshot and loaded clips are emptied.
 	---@param client Player The player who received the weapon.
 	---@param weapon Weapon The weapon that was just given.
