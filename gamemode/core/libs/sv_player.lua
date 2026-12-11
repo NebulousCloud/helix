@@ -101,7 +101,8 @@ end
 do
 	playerMeta.ixGive = playerMeta.ixGive or playerMeta.Give
 
-	--- Undoes the ammo a weapon brought with it, matching the engine's no-ammo give: reserve ammo returns to the snapshot and loaded clips are emptied.
+	--- Undoes the ammo a weapon brought with it, matching the engine's no-ammo give: reserve ammo 
+	--- returns to the snapshot and loaded clips are emptied.
 	---@param client Player The player who received the weapon.
 	---@param weapon Weapon The weapon that was just given.
 	---@param reserve table<number, number> Reserve ammo counts by ammo type, taken before the give.
@@ -121,10 +122,11 @@ do
 		end
 	end
 
-	--- Gives the player a weapon; bNoAmmo is handled in Lua because the engine crashes when a no-ammo give produces no weapon (already owned or unknown class).
+	--- Gives the player a weapon; bNoAmmo is handled in Lua because the engine crashes when a
+	--- no-ammo give produces no weapon (already owned or unknown class).
 	---@param className string The weapon class to give.
 	---@param bNoAmmo? boolean True to give the weapon without any reserve ammo or loaded clips.
-	---@return Weapon weapon The given weapon, or NULL if the player already owns it or the class does not exist.
+	---@return Weapon weapon The given weapon, NULL if the player already owns it/the class doesn't exist.
 	function playerMeta:Give(className, bNoAmmo)
 		local reserve = bNoAmmo and self:GetAmmo()
 		local weapon
